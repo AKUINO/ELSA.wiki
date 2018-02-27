@@ -34,7 +34,7 @@ sudo chown pi:pi /mnt/1wire
 Modifier la configuration d'OWFS `sudo nano /etc/owfs.conf` : 
 * Commenter (avec un #) la ligne `server: FAKE = DS18S20,DS2405`
 * Ajouter la ligne `device=/dev/i2c-1`
-* Décommenter les lignes `mountpoint` et `allow_other`
+* Décommenter les lignes `mountpoint = /mnt/1wire` et `allow_other`
 
 Modifier la configuration de fuse `sudo nano /etc/fuse.conf` : 
 * Décommenter `user_allow_other`
