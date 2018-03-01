@@ -1,5 +1,7 @@
 # Pré-requis
-Si installation sur Raspberry Pi, avoir suivi le guide de configuration de la Raspberry Pi (papier uniquement pour le moment).
+Si installation sur Raspberry Pi, avoir suivi [le guide](https://github.com/AKUINO/ELSA/wiki/Configuration-pour-Rasbperry-Pi) de configuration de la Raspberry Pi.
+
+Python >= 2.7.8
 
 
 # Installation depuis les sources
@@ -7,7 +9,7 @@ Si installation sur Raspberry Pi, avoir suivi le guide de configuration de la Ra
 #TODO
 
 ```
-sudo apt install python python-pip python-rrdtool
+sudo apt install python-dev python-pip python-rrdtool
 sudo pip install unicodecsv web.py pyownet pyBarcode
 ```
 
