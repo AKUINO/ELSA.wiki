@@ -1,7 +1,7 @@
 # Pré-requis
 Si installation sur Raspberry Pi, avoir suivi [le guide](https://github.com/AKUINO/ELSA/wiki/Configuration-pour-Rasbperry-Pi) de configuration de la Raspberry Pi.
 
-Python >= 2.7.8
+Python >= 2.7.8. Recommandé : >= 2.7.13
 
 
 # Installation depuis les sources
