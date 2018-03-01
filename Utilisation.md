@@ -17,4 +17,3 @@ L'interface web est maintenant accessible depuis n'importe quel appareil sur le 
 Le login par défaut est : 
 - User : `elsa@destin.be`
 - mot de passe : `password`
-N'oubliez pas de le changer immédiatement !
