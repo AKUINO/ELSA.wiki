@@ -8,7 +8,7 @@ python chemin/vers/elsa/elsa_web.py <port>
 
 Le numéro de port est obligatoire; 8080 est souvent disponible.
 
-Si le fichier de configuration hardware n'est pas auto-détecté, il est possible de le spécifier comme celà : `python elsa_web.py <port> --config <chemin/vers/ma_configuration.ini>`
+Si le fichier de configuration hardware n'est pas auto-détecté, il est possible de le spécifier comme celà : `python ELSA/elsa_web.py <port> --hw-config <chemin/vers/ma_configuration.ini>`
 
 Laisser la commande tourner. Le log s'affiche.
 ## Accéder à l'interface web
