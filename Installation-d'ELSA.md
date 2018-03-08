@@ -6,7 +6,6 @@ Python >= 2.7.8. Recommandé : >= 2.7.13
 
 # Installation depuis les sources
 ## Installation des dépendances
-#TODO
 
 ```
 sudo apt install python-dev python-pip python-rrdtool
