@@ -9,7 +9,7 @@ Python >= 2.7.8. Recommandé : >= 2.7.13
 
 ```
 sudo apt install python-dev python-pip python-rrdtool
-sudo pip install unicodecsv web.py pyownet pyBarcode
+sudo pip install unicodecsv web.py pyownet pyBarcode delorean
 ```
 
 ## Installation d'ELSA
