@@ -1,17 +1,18 @@
 ELSA dispose d'une interface qui permet à Grafana d'accéder aux données d'ELSA. Cela permet la mise en place de graphiques.
 
+## Installation
 Sur ubuntu:
     sudo apt update && sudo apt install grafana
 
 Pour Raspberry pi : suivre les instructions sur [ce wiki](https://github.com/fg2it/grafana-on-raspberry/wiki#with-apt-from-bintray-debian-repository)
 
-## Lancement à chaque démarrage
+### Lancement à chaque démarrage
 Executer les commandes suivantes :
     sudo /bin/systemctl daemon-reload
     sudo /bin/systemctl enable grafana-server
     sudo /bin/systemctl start grafana-server
 
-## Changement du numéro de port
+### Changement du numéro de port
 Pour utiliser un autre port que le défaut de 3000, il faut d'abord modifier dans le fichier de configuration `/etc/grafana/grafana.ini` la ligne `http_port`. Ensuite, redémarrer grafana.
     sudo /bin/systemctl restart grafana-server
 
