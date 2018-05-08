@@ -19,3 +19,7 @@ git clone https://github.com/AKUINO/ELSA.git
 ```
 
 Indiquer la configuration hardware de l'ordinateur sur lequel ELSA est installé créant un fichier `.ini` sur base de [cet exemple](https://github.com/AKUINO/AKUINO-Hardware). Si le fichier se trouve dans `~/akuino/hardware` et porte le nom de la machine (ex: `akuino6002.ini`) alors il sera détecté automatiquement, sinon il faudra le spécifier au lancement.
+
+
+
+Poursuivre vers [[l'utilisation|Utilisation]] d'ELSA.
