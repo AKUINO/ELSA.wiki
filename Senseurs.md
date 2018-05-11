@@ -1,0 +1,20 @@
+## Principe
+ELSA permet d'intégrer des données automatiquement (via des senseurs) ainsi que manuellement (via le concept de points de contrôle)
+
+Les senseurs enregistrent automatiquement toutes les minutes les points de données.
+
+## Fonctionnement
+### Paramètres des capteurs
+- L'**acronyme** : nom unique représentant un senseur. Gardez-le court
+- Le **nom** : nom complet du capteur, dans les différentes langues
+- Le **composant** : la pièce, équipement ou encore récipient auquel le capteur est lié
+- La **mesure** : Permet de spécifier l'unité, le nombre de décimales à garder, etc.
+-  Les paramètres d'alarme (min ---, min, typique, max, max+++) : Permet de spécifier les bornes auxquelles on veut être averti
+- Les délais : sont liés aux alarmes
+- Le **canal** : indique le type de senseur, du point de vue matériel
+- Les **senseur** et **sous-senseur** : liés au type de canal
+- Le **type de valeur** : permet de spécifier à quel type de valeur le senseur sort. (Doit rester sur float à priori.)
+- La **formule** : permet de spécifier une formule à appliquer au résultat du capteur
+- Le **code barre** : 
+- La **remarque** : Un commentaire pour aider l'opérateur à s'y retrouver. Ne sera pas utilisé par ELSA.
+- **Actif** : Les capteurs désactivés sont cachés du menu et ne collectent pas de données.
