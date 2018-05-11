@@ -18,3 +18,12 @@ Les senseurs enregistrent automatiquement toutes les minutes les points de donn�
 - Le **code barre** : 
 - La **remarque** : Un commentaire pour aider l'opérateur à s'y retrouver. Ne sera pas utilisé par ELSA.
 - **Actif** : Les capteurs désactivés sont cachés du menu et ne collectent pas de données.
+
+
+### Différents canaux
+#### wire
+Les capteurs 1-wire ou one-wire sont des petits capteurs digitaux utilisant 2 (ou 3) fils pour transmettre aussi bien les données que l'électricité nécéssaire au fonctionnement du capteur.
+
+Senseur : spécifier l'identifiant du capteur 1-wire. Uniquement des chiffres et des lettres. Par exemple : *26D707A0010000*.
+
+Sous-senseur : Spécifier le champ de donnée à regarder. Par exemple : *VAD* ou *humidity*
