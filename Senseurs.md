@@ -27,3 +27,17 @@ Les capteurs 1-wire ou one-wire sont des petits capteurs digitaux utilisant 2 (o
 Senseur : spécifier l'identifiant du capteur 1-wire. Uniquement des chiffres et des lettres. Par exemple : *26D707A0010000*.
 
 Sous-senseur : Spécifier le champ de donnée à regarder. Par exemple : *VAD* ou *humidity*
+
+#### http
+
+#### json
+ELSA peut récupérer des données sous format JSON.
+
+Senseur : spécifier l'url à laquelle ELSA peut faire un HTTP GET afin d'obtenir le JSON. Par exemple : *http://my.datacenter.be/some/service/*
+
+Sous-senseur : spécifier le nom de variable JSON à interpréter. Par exemple : *info[0]['t_dessus']*
+
+#### cputemp
+*(Raspberry pi 3 uniquement)* Retourne la température du cpu. Devrait rester inférieur à ~70-80°C.
+
+Senseur & sous-senseur : pas utilisé
