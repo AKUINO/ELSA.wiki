@@ -24,20 +24,22 @@ Les senseurs enregistrent automatiquement toutes les minutes les points de donn�
 #### wire
 Les capteurs 1-wire ou one-wire sont des petits capteurs digitaux utilisant 2 (ou 3) fils pour transmettre aussi bien les données que l'électricité nécéssaire au fonctionnement du capteur.
 
-Senseur : spécifier l'identifiant du capteur 1-wire. Uniquement des chiffres et des lettres. Par exemple : *26D707A0010000*.
-
-Sous-senseur : Spécifier le champ de donnée à regarder. Par exemple : *VAD* ou *humidity*
+- Senseur : spécifier l'identifiant du capteur 1-wire. Uniquement des chiffres et des lettres. Par exemple : *26D707A0010000*.
+- Sous-senseur : Spécifier le champ de donnée à regarder. Par exemple : *VAD* ou *humidity*
 
 #### http
+ELSA peut récupérer des données en faisant un HTTP GET.
+
+- Senseur : spécifier l'url à laquelle ELSA peut faire un HTTP GET afin d'obtenir le JSON. Par exemple : *http://my.datacenter.be/some/service/*
+- Sous-senseur : idem JSON
 
 #### json
 ELSA peut récupérer des données sous format JSON.
 
-Senseur : spécifier l'url à laquelle ELSA peut faire un HTTP GET afin d'obtenir le JSON. Par exemple : *http://my.datacenter.be/some/service/*
-
-Sous-senseur : spécifier le nom de variable JSON à interpréter. Par exemple : *info[0]['t_dessus']*
+- Senseur : spécifier l'url à laquelle ELSA peut faire un HTTP GET afin d'obtenir le JSON. Par exemple : *http://my.datacenter.be/some/service/*
+- Sous-senseur : spécifier le nom de variable à interpréter, en sachant que les données sont sockées dans *info*. Par exemple : *info[0]['t_dessus']*
 
 #### cputemp
-*(Raspberry pi 3 uniquement)* Retourne la température du cpu. Devrait rester inférieur à ~70-80°C.
+*(Raspberry pi 3 uniquement)* Retourne la température du cpu. Devrait rester inférieur à ~70-80°C. Il n'est pas nécéssaire de la surveiller, mais ça peut être utile comme démo.
 
-Senseur & sous-senseur : pas utilisé
+- Senseur & sous-senseur : pas utilisé
