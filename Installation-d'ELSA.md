@@ -22,7 +22,7 @@ Indiquer la configuration hardware de l'ordinateur sur lequel ELSA est installé
 
 
 # Configuration du système
-Pour qu'ELSA puisse éteindre l'ordinateur, il faut donner le droit à l'utilisateur qui fera tourner ELSA de lancer la commande shutdown via sudo sans mot de passe.
+Pour qu'ELSA puisse éteindre l'ordinateur, il faut donner le droit à l'utilisateur qui fera tourner ELSA de lancer la commande `shutdown` via `sudo` sans mot de passe.
 
 Exécuter `sudo visudo` et ajouter cette ligne à **la fin** du fichier :
 
