@@ -18,6 +18,10 @@ Avoir installé la dernière version stable de Raspbian.
   * Serial disabled (login shell)/ enabled (hardware)
   * 1-Wire disabled (sauf si souhaité et que le PCB supplémentaire n'est pas installé)
 
+## Wifi
+Installer network manager suivant les instructions de ces deux liens : 
+<http://davidxie.net/install-network-manager-on-raspbian>
+<https://raspberrypi.stackexchange.com/questions/48307/sharing-the-pis-wifi-connection-through-the-ethernet-port>
 ## Installation des packages nécéssaires
 ### Pico UPS
 #TODO
