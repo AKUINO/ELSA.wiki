@@ -21,5 +21,14 @@ git clone https://github.com/AKUINO/ELSA.git
 Indiquer la configuration hardware de l'ordinateur sur lequel ELSA est installé créant un fichier `.ini` sur base de [cet exemple](https://github.com/AKUINO/AKUINO-Hardware). Si le fichier se trouve dans `~/akuino/hardware` et porte le nom de la machine (ex: `akuino6002.ini`) alors il sera détecté automatiquement, sinon il faudra le spécifier au lancement.
 
 
+# Configuration du système
+Pour qu'ELSA puisse éteindre l'ordinateur, il faut donner le droit à l'utilisateur qui fera tourner ELSA de lancer la commande shutdown via sudo sans mot de passe.
+
+Exécuter `sudo visudo` et ajouter cette ligne à **la fin** du fichier :
+
+    pi      ALL = NOPASSWD: /sbin/shutdown
+
+Remplacer `pi` par le nom de l'utilisateur qui sera utilisé pour exécuter ELSA, si nécéssaire.
+
 
 Poursuivre vers [[l'utilisation|Utilisation]] d'ELSA.
