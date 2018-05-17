@@ -79,5 +79,15 @@ Exemple de section input :
 
 En plus de ces trois éléments, un `humiditysensor` va en plus avoir besoin d'un `powerOutput` le nom de l'output spécifié à la section suivante et d'un `delayms` qui est le délai de stimulation avant la lecture de la tension du capteur.
 
+#### Outputs
+Certains capteurs d'humidité requièrent une stimulation avant la lecture. Un output permet de spécifier quel GPIO utiliser à cette fin.
+
+    [output.humiditysensor6output]
+    device = mcp23017
+    channel = 11
+    invert = no
+
+Les champs sont les mêmes que dans les examples précédents. L'`invert` n'a pas encore été implémenté. Il doit rester à 'no'.
+
 ### Formule
 Permet d'appliquer une fonction mathématique sur la valeur mesurée par le capteur (stockée dans la variable `valeur`). Par exemple : `(valeur*1.02)+3`
