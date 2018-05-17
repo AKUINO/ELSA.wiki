@@ -85,9 +85,8 @@ Certains capteurs d'humidité requièrent une stimulation avant la lecture. Un o
     [output.humiditysensor6output]
     device = mcp23017
     channel = 11
-    invert = no
 
-Les champs sont les mêmes que dans les examples précédents. L'`invert` n'a pas encore été implémenté. Il doit rester à 'no'.
+Les champs sont les mêmes que dans les examples précédents.
 
 ### Formule
 Permet d'appliquer une fonction mathématique sur la valeur mesurée par le capteur (stockée dans la variable `valeur`). Par exemple : `(valeur*1.02)+3`
