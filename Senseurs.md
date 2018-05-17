@@ -44,5 +44,40 @@ ELSA peut récupérer des données sous format JSON.
 
 - Senseur & sous-senseur : pas utilisé
 
+### Capteurs particuliers (device. et input.)
+Afin de mesurer directement des valeurs analogiques ou digitales, ELSA intègre le support des divers chipsets MCP2xxx interfacés en I2C.
+
+De manière générale : il faut indiquer dans le fichier de hardconfig (le `.ini`) une section qui gère le paramètre du `device` (le chipset) ainsi qu'une ou plusieurs sections `input` (un canal). Toutes les sections inputs se retrouveront dans le `canal` sur l'interface web.
+
+Voir le [github des configurations](https://github.com/AKUINO/AKUINO-Hardware) pour plus d'exemples.
+#### Devices
+ELSA support les `MCP3424` (ADC différentiel), `MCP3423` (ADC), `MCP23017` (GPIO) ainsi que le board ExpanderPi de ABElectronics.
+
+Exemple de section device:
+
+    [device.pcb01]
+    install = mcp23017
+    i2c = 0x20
+
+`pcb01` est le nom qui sert à référencer le device (utilisé dans la section input.)
+
+`install` est le type de chipset. `i2c` est l'addresse du chipset. Certains chipset ont également une `amplification` analogique (permet de mesurer plus précisément des petites valeurs. Il n'est pas nécéssaire de diviser manuellement par après. Valeurs possibles : `1,2,4,8`)
+
+#### Inputs
+Chaque section input définit un seul canal. Elle se trouvera dans le menu déroulant 'canal' à la page 'senseur' de l'interface web.
+
+Exemple de section input :
+
+    [input.lightsensor2]
+    device = pcb01
+    channel = 2
+    resolution = 18
+
+`lightsensor2` est le nom qui va apparaître dans l'interface web. Il doit commencer par `lightsensor` ou `humiditysensor`. Un `lightsensor` fait une simple mesure analogique; un `humiditysensor` va d'abord stimuler le capteur en appliquant une tension sur une paire de fils, et ensuite de mesurer la tension.
+
+`device` est le nom du device comme expliqué dans la section précédente. `channel` est le numéro du convertisseur ADC/GPIO (si il y en a plusieurs sur le même chipset.) `resolution` en bits de la lecture. Des valeurs couramment acceptées sont 8, 10, 12, 14, 18.
+
+En plus de ces trois éléments, un `humiditysensor` va en plus avoir besoin d'un `powerOutput` le nom de l'output spécifié à la section suivante et d'un `delayms` qui est le délai de stimulation avant la lecture de la tension du capteur.
+
 ### Formule
 Permet d'appliquer une fonction mathématique sur la valeur mesurée par le capteur (stockée dans la variable `valeur`). Par exemple : `(valeur*1.02)+3`
