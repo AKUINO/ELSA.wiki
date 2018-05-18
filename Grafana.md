@@ -9,7 +9,9 @@ Pour Raspberry pi : suivre les instructions sur [ce wiki](https://github.com/fg2
 
 ### Lancement à chaque démarrage
 La ligne 10 de `/etc/init.d/grafana-server` doit indiquer `# Provides: grafana-server` (et non juste `grafana`). Modifier si nécéssaire.
-Executer les commandes suivantes :
+Si vous avez du modifier, exécutez également la commande suivante : `sudo rm /lib/systemd/system/grafana-server.service`
+
+Éxecuter les commandes suivantes :
 
     sudo /bin/systemctl daemon-reload
     sudo /bin/systemctl enable grafana-server
