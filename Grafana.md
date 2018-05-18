@@ -8,6 +8,7 @@ Sur ubuntu:
 Pour Raspberry pi : suivre les instructions sur [ce wiki](https://github.com/fg2it/grafana-on-raspberry/wiki#with-apt-from-bintray-debian-repository)
 
 ### Lancement à chaque démarrage
+La ligne 10 de `/etc/init.d/grafana-server` doit indiquer `# Provides: grafana-server` (et non juste `grafana`). Modifier si nécéssaire.
 Executer les commandes suivantes :
 
     sudo /bin/systemctl daemon-reload
