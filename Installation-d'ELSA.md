@@ -9,11 +9,11 @@ Python >= 2.7.8. Recommandé : >= 2.7.13
 
 ```
 sudo apt install python-dev python-pip python-rrdtool
-sudo pip install unicodecsv web.py pyownet pyBarcode
+sudo pip install unicodecsv web.py pyownet pyBarcode ConfigParser argparse
 ```
 
 ## Installation d'ELSA
-Aller dans le répertoire d'installation souhaité (par exemple : `~/akuino/`) et télécharger la dernière version d'ELSA en faisant :
+Aller dans le répertoire d'installation souhaité (recommandé : `~/akuino/`). Vous pouvez télécharger la dernière version d'ELSA en faisant :
 ```
 git clone https://github.com/AKUINO/ELSA.git
 ```
@@ -29,6 +29,22 @@ Exécuter `sudo visudo` et ajouter cette ligne à **la fin** du fichier :
     pi      ALL = NOPASSWD: /sbin/shutdown
 
 Remplacer `pi` par le nom de l'utilisateur qui sera utilisé pour exécuter ELSA, si nécéssaire.
+
+### Lancement automatique au démarrage
+Créer un fichier (sur le bureau par exemple) qui sera exécuté au démarrage de l'ordinateur et lancera ELSA.
+
+    nano ~/Desktop/ELSA.sh
+
+Y mettre le contenu suivant (adapter les chemins/numéro de port/arguments d'ELSA si nécéssaire)
+
+    #!/bin/sh
+    cd ~/akuino/ELSA
+    sudo setcap 'cap_net_bind_service=+ep' ELSA/elsa_web.py
+    /usr/bin/python ELSA/elsa_web.py 80
+    
+Finalement, ajouter la ligne suivante au fichier `@@@` pour exécuter le script au démarrage.
+
+    @@@
 
 
 Poursuivre vers [[l'utilisation|Utilisation]] d'ELSA.
