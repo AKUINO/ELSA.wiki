@@ -35,16 +35,21 @@ Créer un fichier (sur le bureau par exemple) qui sera exécuté au démarrage d
 
     nano ~/Desktop/ELSA.sh
 
-Y mettre le contenu suivant (adapter les chemins/numéro de port/arguments d'ELSA si nécéssaire)
+Y mettre le contenu suivant (adapter les chemins/numéro de port/arguments d'ELSA si nécessaire):
 
     #!/bin/sh
     cd ~/akuino/ELSA
-    sudo setcap 'cap_net_bind_service=+ep' ELSA/elsa_web.py
+    #autoriser python à répondre au port "80" sur le réseau (serveur Web):
+    sudo setcap 'cap_net_bind_service=+ep' /usr/bin/python2.7
     /usr/bin/python ELSA/elsa_web.py 80
-    
-Finalement, ajouter la ligne suivante au fichier `@@@` pour exécuter le script au démarrage.
 
-    @@@
+Rendre ce fichierexécutable:
+
+    chmod +x ~/Desktop/ELSA.sh
+
+Finalement, ajouter la ligne suivante au fichier `/home/pi/.config/lxsession/LXDE-pi/autostart` pour exécuter le script au démarrage:
+
+    /home/pi/Desktop/ELSA.sh
 
 
 Poursuivre vers [[l'utilisation|Utilisation]] d'ELSA.
