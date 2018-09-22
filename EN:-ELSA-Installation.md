@@ -3,10 +3,6 @@ If installing ELSA on a Raspberry Pi, please follow [these instructions](https:/
 
 Python >= 2.7.8. Recommended : >= 2.7.13
 
-Please install [GRAFANA](https://github.com/AKUINO/ELSA/wiki/Grafana) too, if you wish nice graphs...
-```
-sudo apt-get install grafana
-```
 # Prepare directories
 Using the main user executing programs launched at startup (for example "pi" for the RaspberryPi):
 ```
@@ -20,9 +16,13 @@ mv AKUINO-Hardware hardware
 
 # Install dependencies
 ```
-sudo apt install owfs ow-shell rrdtool
-sudo apt install python-dev python-pip python-rrdtool python-ownet
+sudo apt-get install owfs ow-shell rrdtool
+sudo apt-get install python-dev python-pip python-rrdtool python-ownet
 sudo pip2 install unicodecsv web.py pyownet pyBarcode ConfigParser argparse
+```
+Also install [GRAFANA](https://github.com/AKUINO/ELSA/wiki/Grafana) too, if you wish nice graphs...
+```
+sudo apt-get install grafana
 ```
 
 # OWFS configuration
