@@ -30,7 +30,7 @@ You probably will have to specify how your 1-wire devices can be accessed (USB, 
 ```
     sudo nano /etc/owfs.conf
 ```
-The file is rather self-documenting. We recommend for a PC:
+The file is rather self-documenting. We recommend for a PC (on RaspberryPi, I2C interface is most often used, not USB: `device=/dev/i2c-1`):
 ```
     # FAKE devices commented out
     ...
@@ -39,14 +39,18 @@ The file is rather self-documenting. We recommend for a PC:
     mountpoint = /mnt/1wire
     allow_other
 ```
+FUSE configuration may be updated too:
+```
+sudo nano /etc/fuse.conf :
+```
+In this file, just uncomment `user_allow_other`
+
 Restart OWFS:
 ```
 sudo service owserver restart
 ```
 
 Type `owdir` to verify that 1-Wire is running adequately.
- 
-
 
 # Hardware configuration
 In ~/akuino/hardware, you should create a `.ini` file with the same name than your computer or (more dangerous) modify `DEFAULT.ini`. This file partially self documents the available options but documentation needs to be improved.
@@ -81,7 +85,7 @@ The file must be made executable:
     chmod +x ~/Desktop/ELSA.sh
 ```
 
-Finaly, add a line to the file `/home/pi/.config/lxsession/LXDE-pi/autostart` to execute the script at startup:
+Finally, add a line to the file `/home/pi/.config/lxsession/LXDE-pi/autostart` to execute the script at startup:
 ```
     /home/pi/Desktop/ELSA.sh
 ```
