@@ -14,7 +14,8 @@ cd
 mkdir akuino
 cd akuino
 git clone https://github.com/AKUINO/ELSA.git
-git clone https://github.com/AKUINO/hardware.git
+git clone https://github.com/AKUINO/AKUINO-Hardware.git
+mv AKUINO-Hardware hardware
 ```
 
 # Install dependencies
@@ -23,25 +24,21 @@ sudo apt install owfs ow-shell rrdtool python-dev python-pip python-rrdtool pyth
 sudo pip2 install unicodecsv web.py pyownet pyBarcode ConfigParser argparse
 ```
 
-## Installation d'ELSA
-Aller dans le répertoire d'installation souhaité (recommandé : `~/akuino/`). Vous pouvez télécharger la dernière version d'ELSA en faisant :
+# Hardware configuration
+In ~/akuino/hardware, you should create a `.ini` file with the same name than your computer or (more dangerous) modify `DEFAULT.ini`.
+
+# Execution priviledges
+ELSA allows to shutdown (or reboot) the computer. To execute `shutdown` via `sudo` you need to edit a special file:
+
+1. Execute `sudo visudo`
+
+2. add one line at the **end** of the opened file :
 ```
-git clone https://github.com/AKUINO/ELSA.git
-```
-
-Indiquer la configuration hardware de l'ordinateur sur lequel ELSA est installé créant un fichier `.ini` sur base de [cet exemple](https://github.com/AKUINO/AKUINO-Hardware). Si le fichier se trouve dans `~/akuino/hardware` et porte le nom de la machine (ex: `akuino6002.ini`) alors il sera détecté automatiquement, sinon il faudra le spécifier au lancement.
-
-
-# Configuration du système
-Pour qu'ELSA puisse éteindre l'ordinateur, il faut donner le droit à l'utilisateur qui fera tourner ELSA de lancer la commande `shutdown` via `sudo` sans mot de passe.
-
-Exécuter `sudo visudo` et ajouter cette ligne à **la fin** du fichier :
-
     pi      ALL = NOPASSWD: /sbin/shutdown
+```
+* Replace `pi` above by the user name executing ELSA.
 
-Remplacer `pi` par le nom de l'utilisateur qui sera utilisé pour exécuter ELSA, si nécéssaire.
-
-### Lancement automatique au démarrage
+# Auto-launch at startup
 Créer un fichier (sur le bureau par exemple) qui sera exécuté au démarrage de l'ordinateur et lancera ELSA.
 
     nano ~/Desktop/ELSA.sh
@@ -59,8 +56,6 @@ Rendre ce fichierexécutable:
     chmod +x ~/Desktop/ELSA.sh
 
 Finalement, ajouter la ligne suivante au fichier `/home/pi/.config/lxsession/LXDE-pi/autostart` pour exécuter le script au démarrage:
-
+```
     /home/pi/Desktop/ELSA.sh
-
-
-Poursuivre vers [[l'utilisation|Utilisation]] d'ELSA.
+```
