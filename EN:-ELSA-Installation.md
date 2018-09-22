@@ -77,7 +77,7 @@ with the following content (adapt file paths or port numbers along your needs):
     cd ~/akuino/ELSA
     #autorize python2 to bind on port "80" of TCP/IP network:
     sudo setcap 'cap_net_bind_service=+ep' /usr/bin/python2.7
-    /usr/bin/python ELSA/elsa_web.py 80
+    /usr/bin/python2.7 ELSA/elsa_web.py 80
 ```
 
 The file must be made executable:
@@ -85,8 +85,10 @@ The file must be made executable:
     chmod +x ~/Desktop/ELSA.sh
 ```
 
-Finally, add a line to the file `/home/pi/.config/lxsession/LXDE-pi/autostart` to execute the script at startup:
+Finally, for the RaspberryPi, add a line to the file `/home/pi/.config/lxsession/LXDE-pi/autostart` to execute the script at startup:
 ```
     /home/pi/Desktop/ELSA.sh
 ```
-Other session managers also have a file where to add programs launched at startup.
+On Ubuntu, press Alt-F2 and start the manager `gnome-session-properties`, choose to add a program and specify the path `/home/pi/Desktop/ELSA.sh`
+
+Other session managers have a file where to add programs launched at startup.
