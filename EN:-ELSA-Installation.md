@@ -18,7 +18,7 @@ mv AKUINO-Hardware hardware
 ```
 sudo apt-get install owfs ow-shell rrdtool
 sudo apt-get install python-dev python-pip python-rrdtool python-ownet
-sudo pip2 install unicodecsv web.py pyownet pyBarcode ConfigParser argparse
+sudo pip2 install unicodecsv web.py pyownet pySerial pyBarcode ConfigParser argparse
 ```
 Also install [GRAFANA](https://github.com/AKUINO/ELSA/wiki/Grafana) too, if you wish nice graphs...
 ```
