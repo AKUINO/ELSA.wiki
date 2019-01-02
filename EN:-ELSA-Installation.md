@@ -18,12 +18,13 @@ mv AKUINO-Hardware hardware
 ```
 sudo apt-get install owfs ow-shell rrdtool
 sudo apt-get install python-dev python-pip python-rrdtool python-ownet
-sudo pip2 install unicodecsv web.py pyownet pySerial pyBarcode ConfigParser argparse
+sudo pip2 install unicodecsv web.py pyownet pySerial python-levenshtein pyBarcode ConfigParser argparse
 ```
 Also install [GRAFANA](https://github.com/AKUINO/ELSA/wiki/Grafana) too, if you wish nice graphs...
 ```
 sudo apt-get install grafana
 ```
+Please also make sure that "(python-)serial" and "(python-)barcode" are not installed (either by pip2 or apt-get) as they compete with pySerial and pyBarcode in defining modules "serial" and "barcode".
 
 # OWFS configuration
 You probably will have to specify how your 1-wire devices can be accessed (USB, I2C...)
